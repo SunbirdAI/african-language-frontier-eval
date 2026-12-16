@@ -1,0 +1,46 @@
+# Models to evaluate. Copy to models.yaml and edit; run with
+#   salt69 generate --config models.yaml --name <name>      (or --all)
+#
+# Protocol: best effort. Reasoning on at the highest effort each model offers,
+# with a large token budget, to see the best accuracy each model can reach.
+# Check each model's supported efforts on its OpenRouter page; OpenRouter
+# maps "high" / "xhigh" / ... to the provider's own setting.
+#
+# Keys: name, model, base_url, api_key_env, reasoning_effort (null = provider
+# default), max_tokens, temperature (null = provider default), system_prompt,
+# extra_body (merged into every request), concurrency, timeout.
+
+defaults:
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+  reasoning_effort: high
+  max_tokens: 32000
+  concurrency: 16
+
+models:
+  - name: claude-opus-5.5
+    model: anthropic/claude-opus-5.5
+  - name: claude-fable-5.2
+    model: anthropic/claude-fable-5.2
+  - name: gpt-5.5
+    model: openai/gpt-5.5
+    reasoning_effort: xhigh
+  - name: gemini-3.1-pro
+    model: google/gemini-3.1-pro-preview
+  - name: grok-4.7
+    model: x-ai/grok-4.7
+  - name: qwen3.8-max
+    model: qwen/qwen3.8-max-prime
+  - name: deepseek-v4-pro
+    model: deepseek/deepseek-v4-pro
+  - name: kimi-k3.1-pro
+    model: moonshotai/kimi-k3.1-pro
+
+  # An open-weights model on your own vLLM server:
+  #   vllm serve Qwen/Qwen3.8-27B --reasoning-parser qwen3
+  # - name: qwen3.8-27b-local
+  #   model: Qwen/Qwen3.8-27B
+  #   base_url: http://localhost:8000/v1
+  #   api_key_env: VLLM_API_KEY        # any non-empty value
+  #   reasoning_effort: null
+  #   temperature: 0.6
