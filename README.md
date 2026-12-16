@@ -1,6 +1,7 @@
-# salt69-eval
+# African language frontier eval
 
-Reference code for evaluating large language models on
+How well do current frontier models understand and write African languages?
+This repository has reference code for evaluating large language models on
 [SALT-69](https://huggingface.co/datasets/Sunbird/salt-69): translation between
 English and 67 African languages, in both directions, 100 sentences each. The
 aim is to track the frontier of African-language **understanding** (xx→eng)
@@ -15,6 +16,8 @@ SALT-69 is gated. First accept its access conditions on the dataset page, then
 log in:
 
 ```bash
+git clone https://github.com/SunbirdAI/african-language-frontier-eval
+cd african-language-frontier-eval
 pip install -e '.[dev]'          # or: uv pip install -e '.[dev]'
 huggingface-cli login
 export OPENROUTER_API_KEY=...    # or the key for your own endpoint

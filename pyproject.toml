@@ -1,5 +1,5 @@
 [project]
-name = "salt69-eval"
+name = "african-language-frontier-eval"
 version = "0.1.0"
 description = "Reference evaluation of LLMs on SALT-69: translation between English and 67 African languages"
 readme = "README.md"
