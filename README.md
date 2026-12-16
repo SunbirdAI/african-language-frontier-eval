@@ -10,10 +10,6 @@ and **generation** (eng→xx) in current models.
 The scoring matches Sunbird AI's internal evaluation of its Sunflower models,
 so results are comparable. `tests/` checks this.
 
-SALT-68 was released as SALT-69. Ikposo was withdrawn after its translations
-failed quality checks, and nothing else changed: scores on the other languages
-are the same on either version.
-
 ## Setup
 
 SALT-68 is gated. First accept its access conditions on the dataset page, then
