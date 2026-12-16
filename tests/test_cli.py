@@ -36,7 +36,7 @@ def test_score_complete(rows, tmp_path, by_id):
     cli.main(["score", str(run / "predictions.jsonl"),
               "--results", str(tmp_path / "results")])
     result = json.loads((tmp_path / "results" / "perfect.json").read_text())
-    assert result["complete"] and result["aggregate"]["all"]["chrf_x2e"] == 100.0
+    assert result["complete"] and result["aggregate"]["chrf_x2e"] == 100.0
     assert (run / "per_language.csv").exists()
     cli.main(["leaderboard", "--results", str(tmp_path / "results")])
 

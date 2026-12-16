@@ -23,7 +23,7 @@ from statistics import mean
 from sacrebleu.metrics import BLEU, CHRF
 
 from salt68.data import Item
-from salt68.languages import GROUPS, LANGUAGES
+from salt68.languages import LANGUAGES
 from salt68.normalize import normalize
 from salt68.prompt import clean_output
 
@@ -64,20 +64,20 @@ def _round(x: float) -> float:
     return round(x, 2)
 
 
-def _summarise(per_lang: dict[str, dict], langs: list[str], suffix: str = "") -> dict:
-    out: dict = {"n_languages": len(langs)}
-    if not langs:
+def _summarise(per_lang: dict[str, dict]) -> dict:
+    out: dict = {"n_languages": len(per_lang)}
+    if not per_lang:
         return out
     for metric in METRICS:
-        x2e = mean(per_lang[lang][f"{metric}_x2e{suffix}"] for lang in langs)
-        e2x = mean(per_lang[lang][f"{metric}_e2x{suffix}"] for lang in langs)
+        x2e = mean(entry[f"{metric}_x2e"] for entry in per_lang.values())
+        e2x = mean(entry[f"{metric}_e2x"] for entry in per_lang.values())
         out[f"{metric}_x2e"] = _round(x2e)
         out[f"{metric}_e2x"] = _round(e2x)
         out[metric] = _round((x2e + e2x) / 2)
     return out
 
 
-def aggregate(records: list[dict], shared: set[int]) -> dict:
+def aggregate(records: list[dict]) -> dict:
     """Per-language and aggregate scores from :func:`score_items` records."""
     by_cell: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in records:
@@ -93,25 +93,9 @@ def aggregate(records: list[dict], shared: set[int]) -> dict:
         for d, recs in cells.items():
             entry[f"n_{d}"] = len(recs)
             entry[f"empty_{d}"] = sum(1 for r in recs if not r["prediction"])
-            shared_recs = [r for r in recs if r["row"] in shared]
             for metric in METRICS:
                 entry[f"{metric}_{d}"] = _round(mean(r[metric] for r in recs))
-                if shared_recs:
-                    entry[f"{metric}_{d}_shared79"] = mean(
-                        r[metric] for r in shared_recs
-                    )
         per_lang[lang] = entry
 
-    scored = list(per_lang)
-    aggregates = {"all": _summarise(per_lang, scored)}
-    for group in GROUPS:
-        aggregates[group] = _summarise(
-            per_lang, [lang for lang in scored if per_lang[lang]["group"] == group]
-        )
-    with_shared = [lang for lang in scored if "chrf_x2e_shared79" in per_lang[lang]]
-    aggregates["all_shared79"] = _summarise(per_lang, with_shared, "_shared79")
-
-    for entry in per_lang.values():  # shared79 is only kept in the aggregates
-        for key in [k for k in entry if k.endswith("_shared79")]:
-            del entry[key]
-    return {"aggregate": aggregates, "per_language": per_lang}
+    # Aggregates average the rounded per-language scores, as Sunflower does.
+    return {"aggregate": _summarise(per_lang), "per_language": per_lang}

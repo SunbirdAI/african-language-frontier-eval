@@ -49,16 +49,6 @@ def load_rows(revision: str = REVISION) -> list[dict]:
     return ds.to_list()
 
 
-def shared_rows(rows: list[dict], languages=None) -> set[int]:
-    """Rows translated into every language: the 79 like-for-like rows."""
-    languages = list(languages or LANGUAGES)
-    return {
-        i
-        for i, r in enumerate(rows)
-        if r[f"{PIVOT}_text"] and all(r[f"{lang}_text"] for lang in languages)
-    }
-
-
 def build_items(
     rows: list[dict],
     languages: list[str] | None = None,

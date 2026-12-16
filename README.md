@@ -66,11 +66,9 @@ All scores are chrF on a 0–100 scale, averaged over languages.
 
 | Field | Meaning |
 |---|---|
-| `aggregate.all.chrf_x2e` | **Headline: understanding.** Mean xx→eng over 67 languages |
-| `aggregate.all.chrf_e2x` | **Generation.** Mean eng→xx over 67 languages |
-| `aggregate.all.chrf` | Mean of the two |
-| `aggregate.salt31` / `aggregate.new` | The 33 SALT-31 languages (mostly Ugandan) and the 34 added in SALT-68 |
-| `aggregate.all_shared79` | Only the 79 rows translated into every language: like-for-like across languages |
+| `aggregate.chrf_x2e` | **Headline: understanding.** Mean xx→eng over 67 languages |
+| `aggregate.chrf_e2x` | **Generation.** Mean eng→xx over 67 languages |
+| `aggregate.chrf` | Mean of the two |
 | `per_language` | Per language and direction, with name, family and group; `empty_*` counts empty replies |
 
 ## Evaluating a new model
@@ -146,9 +144,10 @@ with long reasoning, expect hours per model at concurrency 16. Raise
 - **Small sample.** With 100 sentences per language, per-language differences
   of a point or two are noise. The 67-language aggregates are much more
   stable.
-- **The two groups don't share all sentences.** SALT-31 and new languages
-  share 79 of their 100 rows. Use `all_shared79` for strict comparisons
-  between groups.
+- **Languages don't all share the same sentences.** The 33 SALT-31 languages
+  (`group: salt31`) and the 34 newer ones (`group: new`) share 79 of their 100
+  rows; the other 21 are Uganda-specific sentences or their generic rewrites.
+  Keep this in mind when comparing individual languages across the two groups.
 - **Normaliser quirk.** The normaliser is kept identical for comparability. It
   turns combining marks that don't compose under NFKC (e.g. some tone marks)
   into spaces, which affects a few tonal languages slightly.

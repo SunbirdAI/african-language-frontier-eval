@@ -9,7 +9,7 @@ import sys
 from dataclasses import fields
 from pathlib import Path
 
-from salt68.data import REVISION, build_items, load_rows, shared_rows
+from salt68.data import REVISION, build_items, load_rows
 from salt68.generate import ModelConfig, generate
 from salt68.languages import LANGUAGES, name
 from salt68.prompt import build_messages
@@ -145,7 +145,7 @@ def cmd_score(args) -> None:
         "n_items": len(present),
         "n_expected": len(expected),
         "n_empty": sum(1 for r in records if not r["prediction"]),
-        **aggregate(records, shared_rows(rows)),
+        **aggregate(records),
     }
     run_json = args.predictions.parent / "run.json"
     if run_json.exists():
@@ -177,15 +177,11 @@ def cmd_score(args) -> None:
     else:
         print("partial result: not copied to the results folder", file=sys.stderr)
 
-    agg = results["aggregate"]
+    a = results["aggregate"]
     print(f"\n{run_name}  ({len(present)}/{len(expected)} items, "
-          f"{results['n_empty']} empty)")
-    print(f"{'':16}{'xx→eng':>8}{'eng→xx':>8}{'both':>8}   (chrF)")
-    for key, label in (("all", "All 67"), ("salt31", "SALT-31 (33)"),
-                       ("new", "New (34)"), ("all_shared79", "79 shared rows")):
-        a = agg[key]
-        if "chrf" in a:
-            print(f"{label:16}{a['chrf_x2e']:8.2f}{a['chrf_e2x']:8.2f}{a['chrf']:8.2f}")
+          f"{a['n_languages']} languages, {results['n_empty']} empty)")
+    print(f"chrF  xx→eng {a['chrf_x2e']:.2f}  eng→xx {a['chrf_e2x']:.2f}  "
+          f"both {a['chrf']:.2f}")
 
 
 # --------------------------------------------------------------------------
@@ -200,21 +196,18 @@ def cmd_leaderboard(args) -> None:
             results.append(r)
     if not results:
         raise SystemExit(f"no complete results in {args.results}")
-    results.sort(key=lambda r: -r["aggregate"]["all"]["chrf_x2e"])
+    results.sort(key=lambda r: -r["aggregate"]["chrf_x2e"])
 
     lines = [
-        "| Model | Reasoning | xx→eng | eng→xx | SALT-31 xx→eng | New xx→eng "
-        "| 79-shared xx→eng | Empty |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "| Model | Reasoning | xx→eng | eng→xx | Both | Empty |",
+        "|---|---|---:|---:|---:|---:|",
     ]
     for r in results:
         a = r["aggregate"]
         effort = (r.get("generation") or {}).get("reasoning_effort") or "default"
         lines.append(
-            f"| {r['name']} | {effort} | {a['all']['chrf_x2e']:.2f} | "
-            f"{a['all']['chrf_e2x']:.2f} | {a['salt31']['chrf_x2e']:.2f} | "
-            f"{a['new']['chrf_x2e']:.2f} | {a['all_shared79']['chrf_x2e']:.2f} | "
-            f"{r['n_empty']} |"
+            f"| {r['name']} | {effort} | {a['chrf_x2e']:.2f} | "
+            f"{a['chrf_e2x']:.2f} | {a['chrf']:.2f} | {r['n_empty']} |"
         )
     table = "\n".join(lines)
     print(table)

@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from salt68.data import build_items, shared_rows
+from salt68.data import build_items
 from salt68.normalize import normalize
 from salt68.prompt import clean_output
 from salt68.scoring import aggregate, score_items, sentence_scores
@@ -55,20 +55,19 @@ def _rows():
     return rows
 
 
-def test_aggregate_groups_and_shared_rows():
+def test_aggregate():
     rows = _rows()
     items = build_items(rows, ["lug", "hau"])
     assert len(items) == 2 * (3 + 2)
     raw = {it.key: it.reference for it in items}  # perfect except one
     raw[("lug", "eng", 2)] = ""
-    result = aggregate(score_items(items, raw), shared_rows(rows, ["lug", "hau"]))
+    result = aggregate(score_items(items, raw))
     lug, hau = result["per_language"]["lug"], result["per_language"]["hau"]
     assert (lug["group"], hau["group"]) == ("salt31", "new")
     assert lug["chrf_e2x"] == 100.0 and hau["chrf_x2e"] == 100.0
     assert lug["chrf_x2e"] == pytest.approx(200 / 3, abs=0.01)
     assert lug["empty_x2e"] == 1
     agg = result["aggregate"]
-    assert agg["all"]["n_languages"] == 2
-    assert agg["all"]["chrf_x2e"] == pytest.approx((200 / 3 + 100) / 2, abs=0.01)
-    # rows 0 and 1 are shared; the empty prediction is in row 2
-    assert agg["all_shared79"]["chrf_x2e"] == 100.0
+    assert agg["n_languages"] == 2
+    assert agg["chrf_x2e"] == pytest.approx((200 / 3 + 100) / 2, abs=0.01)
+    assert agg["chrf_e2x"] == 100.0

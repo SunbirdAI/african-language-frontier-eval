@@ -11,9 +11,9 @@ Groups:
 * ``salt31``: the 33 languages released in SALT-31 (31 Ugandan languages plus
   Ik and Lendu). Their 100 rows include 21 Uganda-specific sentences.
 * ``new``: the 34 African languages added in SALT-68. Their 100 rows replace
-  those 21 sentences with generic rewrites.
+  those 21 sentences with generic rewrites, so the two groups share 79 rows.
 
-Both groups share 79 rows; see ``shared79`` aggregates in :mod:`salt68.scoring`.
+The group is reported per language for analysis; scores are not aggregated by it.
 """
 
 from __future__ import annotations
@@ -93,8 +93,6 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "yor": ("Yoruba", "Niger-Congo, Volta-Niger", "new"),
     "zul": ("isiZulu", "Niger-Congo, Bantu", "new"),
 }
-
-GROUPS = ("salt31", "new")
 
 
 def name(code: str) -> str:
