@@ -1,9 +1,9 @@
-"""Score predictions against SALT-69 references.
+"""Score predictions against SALT-68 references.
 
 Method (same as the Sunflower evaluation, so numbers are comparable):
 
-1. Clean each raw prediction with :func:`salt69.prompt.clean_output`.
-2. Normalise prediction and reference with :func:`salt69.normalize.normalize`.
+1. Clean each raw prediction with :func:`salt68.prompt.clean_output`.
+2. Normalise prediction and reference with :func:`salt68.normalize.normalize`.
 3. Score each sentence on its own: sacrebleu ``CHRF()`` (chrF2, default
    settings) and ``BLEU(effective_order=True)``.
 4. Average sentence scores over the 100 rows of each direction.
@@ -22,10 +22,10 @@ from statistics import mean
 
 from sacrebleu.metrics import BLEU, CHRF
 
-from salt69.data import Item
-from salt69.languages import GROUPS, LANGUAGES
-from salt69.normalize import normalize
-from salt69.prompt import clean_output
+from salt68.data import Item
+from salt68.languages import GROUPS, LANGUAGES
+from salt68.normalize import normalize
+from salt68.prompt import clean_output
 
 _BLEU = BLEU(effective_order=True)
 _CHRF = CHRF()

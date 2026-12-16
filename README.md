@@ -2,7 +2,7 @@
 
 How well do current frontier models understand and write African languages?
 This repository has reference code for evaluating large language models on
-[SALT-69](https://huggingface.co/datasets/Sunbird/salt-69): translation between
+[SALT-68](https://huggingface.co/datasets/Sunbird/salt-68): translation between
 English and 67 African languages, in both directions, 100 sentences each. The
 aim is to track the frontier of African-language **understanding** (xx→eng)
 and **generation** (eng→xx) in current models.
@@ -10,9 +10,13 @@ and **generation** (eng→xx) in current models.
 The scoring matches Sunbird AI's internal evaluation of its Sunflower models,
 so results are comparable. `tests/` checks this.
 
+SALT-68 was released as SALT-69. Ikposo was withdrawn after its translations
+failed quality checks, and nothing else changed: scores on the other languages
+are the same on either version.
+
 ## Setup
 
-SALT-69 is gated. First accept its access conditions on the dataset page, then
+SALT-68 is gated. First accept its access conditions on the dataset page, then
 log in:
 
 ```bash
@@ -27,28 +31,28 @@ export OPENROUTER_API_KEY=...    # or the key for your own endpoint
 
 ```bash
 # 1. Pilot run: 5 rows per language (670 requests). Check cost and output.
-salt69 generate --model anthropic/claude-opus-5.5 --name claude-opus-5.5 --limit 5
+salt68 generate --model anthropic/claude-opus-5.5 --name claude-opus-5.5 --limit 5
 cat runs/claude-opus-5.5/run.json        # tokens, cost, estimated_full_run_cost_usd
 
 # 2. Full run: 13,400 requests. Cached replies from the pilot are reused.
-salt69 generate --model anthropic/claude-opus-5.5 --name claude-opus-5.5
+salt68 generate --model anthropic/claude-opus-5.5 --name claude-opus-5.5
 
 # 3. Score it. This writes results/claude-opus-5.5.json and runs/<name>/per_language.csv.
-salt69 score runs/claude-opus-5.5/predictions.jsonl
+salt68 score runs/claude-opus-5.5/predictions.jsonl
 
 # 4. Compare every model scored so far.
-salt69 leaderboard --out LEADERBOARD.md --per-language per_language.csv
+salt68 leaderboard --out LEADERBOARD.md --per-language per_language.csv
 ```
 
 To run many models, copy `models.example.yaml` to `models.yaml` and use
-`salt69 generate --config models.yaml --all` (or `--name NAME`, repeatable).
+`salt68 generate --config models.yaml --all` (or `--name NAME`, repeatable).
 
 ## Protocol
 
 | | |
 |---|---|
-| Data | `Sunbird/salt-69`, config `sunflower`, split `test`, pinned to revision `29e0e72e` |
-| Languages | 67 African languages. French and the (currently empty) Ikposo column are excluded |
+| Data | `Sunbird/salt-68`, config `sunflower`, split `test`, pinned to revision `31b8217f` |
+| Languages | 67 African languages. The dataset's 68th language, French, is excluded |
 | Items | 100 rows × 2 directions × 67 languages = 13,400 requests per model |
 | System prompt | `You are a professional translator for African languages. Return only the translation, with no quotes, notes or extra text.` |
 | User prompt | `Translate from {source} to {target}: {text}` |
@@ -69,7 +73,7 @@ All scores are chrF on a 0–100 scale, averaged over languages.
 | `aggregate.all.chrf_x2e` | **Headline: understanding.** Mean xx→eng over 67 languages |
 | `aggregate.all.chrf_e2x` | **Generation.** Mean eng→xx over 67 languages |
 | `aggregate.all.chrf` | Mean of the two |
-| `aggregate.salt31` / `aggregate.new` | The 33 SALT-31 languages (mostly Ugandan) and the 34 added in SALT-69 |
+| `aggregate.salt31` / `aggregate.new` | The 33 SALT-31 languages (mostly Ugandan) and the 34 added in SALT-68 |
 | `aggregate.all_shared79` | Only the 79 rows translated into every language: like-for-like across languages |
 | `per_language` | Per language and direction, with name, family and group; `empty_*` counts empty replies |
 
@@ -92,17 +96,17 @@ There are three ways, depending on where the model runs:
    format:
 
    ```bash
-   salt69 prompts --out prompts.jsonl
+   salt68 prompts --out prompts.jsonl
    # {"id": "eng-lug-12", "messages": [{"role": "system", ...}, {"role": "user", ...}]}
    # ... run them however you like, then write predictions.jsonl with one line per id:
    # {"id": "eng-lug-12", "prediction": "<raw model reply>"}
-   salt69 score runs/my-model/predictions.jsonl
+   salt68 score runs/my-model/predictions.jsonl
    ```
 
    Batch APIs are usually about half price, which matters for expensive
    models (see costs below).
 
-`salt69 score` loads the references itself and joins predictions on
+`salt68 score` loads the references itself and joins predictions on
 `(src_lang, tgt_lang, row)` (or `id`). It refuses to score an incomplete set
 unless you pass `--allow-partial`, and partial results never go into
 `results/`. A `null` prediction counts as missing, so failed requests are

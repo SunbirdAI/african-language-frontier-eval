@@ -1,5 +1,5 @@
 # Models to evaluate. Copy to models.yaml and edit; run with
-#   salt69 generate --config models.yaml --name <name>      (or --all)
+#   salt68 generate --config models.yaml --name <name>      (or --all)
 #
 # Protocol: best effort. Reasoning on at the highest effort each model offers,
 # with a large token budget, to see the best accuracy each model can reach.

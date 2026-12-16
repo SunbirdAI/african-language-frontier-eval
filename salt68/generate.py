@@ -17,7 +17,7 @@ Outputs in ``runs/<name>/``:
 
 * ``predictions.jsonl``: ``{src_lang, tgt_lang, row, prediction, finish_reason}``
   per item; ``prediction`` is the raw reply (``null`` if the request failed).
-  No source or reference text, since SALT-69 is gated.
+  No source or reference text, since SALT-68 is gated.
 * ``run.json``: settings, token usage, cost and failure counts.
 """
 
@@ -33,9 +33,9 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from salt69.data import REVISION, Item, build_items, load_rows
-from salt69.languages import name
-from salt69.prompt import SYSTEM_PROMPT, build_messages
+from salt68.data import REVISION, Item, build_items, load_rows
+from salt68.languages import name
+from salt68.prompt import SYSTEM_PROMPT, build_messages
 
 OPENROUTER = "https://openrouter.ai/api/v1"
 RETRY_STATUSES = {408, 409, 425, 429, 500, 502, 503, 504, 529}

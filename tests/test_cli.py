@@ -1,10 +1,10 @@
-"""``salt69 score`` end to end on a stand-in dataset."""
+"""``salt68 score`` end to end on a stand-in dataset."""
 import json
 
 import pytest
 
-from salt69 import cli
-from salt69.data import build_items
+from salt68 import cli
+from salt68.data import build_items
 from tests.test_scoring import _rows
 
 
@@ -13,9 +13,9 @@ def rows(monkeypatch):
     data = _rows()
     monkeypatch.setattr(cli, "load_rows", lambda revision=None: data)
     # Expect only the two languages the stand-in rows have.
-    import salt69.languages as L
+    import salt68.languages as L
     two = {k: L.LANGUAGES[k] for k in ("lug", "hau")}
-    for module in ("salt69.cli", "salt69.data", "salt69.scoring"):
+    for module in ("salt68.cli", "salt68.data", "salt68.scoring"):
         monkeypatch.setattr(f"{module}.LANGUAGES", two)
     return data
 

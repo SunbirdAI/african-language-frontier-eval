@@ -1,4 +1,4 @@
-"""``salt69`` command line: generate, prompts, score, leaderboard."""
+"""``salt68`` command line: generate, prompts, score, leaderboard."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ import sys
 from dataclasses import fields
 from pathlib import Path
 
-from salt69.data import REVISION, build_items, load_rows, shared_rows
-from salt69.generate import ModelConfig, generate
-from salt69.languages import LANGUAGES, name
-from salt69.prompt import build_messages
-from salt69.scoring import aggregate, score_items
+from salt68.data import REVISION, build_items, load_rows, shared_rows
+from salt68.generate import ModelConfig, generate
+from salt68.languages import LANGUAGES, name
+from salt68.prompt import build_messages
+from salt68.scoring import aggregate, score_items
 
 PROTOCOL_VERSION = "1"
 
@@ -99,7 +99,7 @@ def _read_predictions(path: Path) -> dict[tuple, str]:
     """Raw predictions keyed by (src_lang, tgt_lang, row).
 
     Rows give either ``src_lang``/``tgt_lang``/``row`` or an ``id`` of the form
-    ``eng-lug-12`` (as written by ``salt69 prompts``). A ``null`` prediction
+    ``eng-lug-12`` (as written by ``salt68 prompts``). A ``null`` prediction
     counts as missing.
     """
     out: dict[tuple, str] = {}
@@ -220,7 +220,7 @@ def cmd_leaderboard(args) -> None:
     print(table)
     if args.out:
         args.out.write_text(
-            "Mean sentence-level chrF over 67 African languages, SALT-69 test.\n\n"
+            "Mean sentence-level chrF over 67 African languages, SALT-68 test.\n\n"
             + table + "\n"
         )
 
@@ -242,7 +242,7 @@ def cmd_leaderboard(args) -> None:
 # --------------------------------------------------------------------------
 
 def main(argv=None) -> None:
-    p = argparse.ArgumentParser(prog="salt69", description=__doc__)
+    p = argparse.ArgumentParser(prog="salt68", description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
 
     def common(sp, languages=True):

@@ -1,4 +1,4 @@
-# Generations, caches and sentence-level scores. Never commit: SALT-69 is gated,
+# Generations, caches and sentence-level scores. Never commit: SALT-68 is gated,
 # and predictions are kept out of the repository by policy. Only results/*.json
 # (aggregate and per-language scores) are committed.
 runs/

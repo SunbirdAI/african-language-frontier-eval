@@ -45,7 +45,7 @@ def clean_output(text: str | None) -> str:
     * Take the ``<|final|>`` channel of GPT-OSS-style output.
     * Drop a leading ``Translation:`` / ``Answer:`` / ``Output:`` label.
 
-    ``salt69 score`` runs this once on every prediction, so prediction files
+    ``salt68 score`` runs this once on every prediction, so prediction files
     should hold the model's raw reply, whatever produced them.
     """
     if not text:

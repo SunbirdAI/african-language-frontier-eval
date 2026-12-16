@@ -1,20 +1,19 @@
-"""The 67 African languages of SALT-69, with names, families and groups.
+"""The 67 African languages of SALT-68, with names, families and groups.
 
-Names, families and groups follow the dataset card of ``Sunbird/salt-69``.
-Two columns of the dataset are left out on purpose:
-
-* ``fra`` (French) is not an African language. It is more useful later as a
-  second pivot (French <-> xx) than as a target here.
-* ``kpo`` (Ikposo) is currently empty; its translations are being redone.
+Names, families and groups follow the dataset card of ``Sunbird/salt-68``.
+The dataset's 68 languages are these 67 plus French, which is left out on
+purpose: it is not an African language, and is more useful later as a second
+pivot (French <-> xx) than as a target here. (Ikposo, ``kpo``, was in the
+earlier SALT-69 release and has been withdrawn.)
 
 Groups:
 
 * ``salt31``: the 33 languages released in SALT-31 (31 Ugandan languages plus
   Ik and Lendu). Their 100 rows include 21 Uganda-specific sentences.
-* ``new``: the 34 African languages added in SALT-69. Their 100 rows replace
+* ``new``: the 34 African languages added in SALT-68. Their 100 rows replace
   those 21 sentences with generic rewrites.
 
-Both groups share 79 rows; see ``shared79`` aggregates in :mod:`salt69.scoring`.
+Both groups share 79 rows; see ``shared79`` aggregates in :mod:`salt68.scoring`.
 """
 
 from __future__ import annotations
@@ -58,7 +57,7 @@ LANGUAGES: dict[str, tuple[str, str, str]] = {
     "mhi": ("Ma'di", "Central Sudanic", "salt31"),
     "led": ("Lendu", "Central Sudanic", "salt31"),
     "ikx": ("Ik", "Kuliak", "salt31"),
-    # New in SALT-69 (34 African languages with translations)
+    # New in SALT-68 (34 African languages with translations)
     "afr": ("Afrikaans", "Indo-European, Germanic", "new"),
     "aka": ("Akan", "Niger-Congo, Kwa", "new"),
     "amh": ("Amharic", "Afro-Asiatic, Semitic", "new"),

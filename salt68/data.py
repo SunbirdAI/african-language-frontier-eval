@@ -1,4 +1,4 @@
-"""Load SALT-69 and expand it into translation items.
+"""Load SALT-68 and expand it into translation items.
 
 An item is one (row, source language, target language) triple. Items are
 identified by ``src_lang``, ``tgt_lang`` and ``row`` (the row index in the
@@ -10,14 +10,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from salt69.languages import LANGUAGES, PIVOT
+from salt68.languages import LANGUAGES, PIVOT
 
-DATASET = "Sunbird/salt-69"
+DATASET = "Sunbird/salt-68"
 CONFIG = "sunflower"
 SPLIT = "test"
-# Pinned so scores stay comparable if the dataset changes (e.g. when Ikposo
-# returns). Pass --revision main to evaluate the latest version instead.
-REVISION = "29e0e72ed8617c9c5b09a53c79ec745a04e9836e"
+# Pinned so scores stay comparable if the dataset changes. Pass --revision main
+# to evaluate the latest version instead.
+REVISION = "31b8217fddc4b3d41fe166ffb7c397357e852b7f"
 
 
 @dataclass(frozen=True)

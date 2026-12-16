@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from salt69.data import build_items, shared_rows
-from salt69.normalize import normalize
-from salt69.prompt import clean_output
-from salt69.scoring import aggregate, score_items, sentence_scores
+from salt68.data import build_items, shared_rows
+from salt68.normalize import normalize
+from salt68.prompt import clean_output
+from salt68.scoring import aggregate, score_items, sentence_scores
 
 GOLDEN = json.loads((Path(__file__).parent / "golden.json").read_text())
 
@@ -44,7 +44,7 @@ def test_clean_output(raw, clean):
 
 def _rows():
     """Tiny stand-in for the dataset: 3 rows, two languages, one gap."""
-    from salt69.languages import LANGUAGES
+    from salt68.languages import LANGUAGES
     rows = []
     for i in range(3):
         row = {f"{lang}_text": None for lang in LANGUAGES}

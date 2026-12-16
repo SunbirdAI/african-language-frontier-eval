@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from salt69 import generate as gen
-from salt69.data import Item
-from salt69.generate import Generator, ModelConfig
+from salt68 import generate as gen
+from salt68.data import Item
+from salt68.generate import Generator, ModelConfig
 
 ITEM = Item(0, "eng", "lug", "Good morning", "Wasuze otya nno")
 
